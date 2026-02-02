@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Response</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffb3d9 50%, #ff99cc 100%);
+            background: url('https://i.pinimg.com/originals/b8/26/1f/b8261f0163fff2cc01c5cb1159d4767b.gif');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            color: #ff69b4;
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        .gif-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .gif-container img {
+            width: 280px;
+            height: 280px;
+            border-radius: 1000px;
+        }
+
+        /* Gift Box Styling */
+        .gift-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            border-radius: 5px;
+            box-shadow: 0 8px 16px rgba(255, 20, 147, 0.3);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: giftBounce 2s infinite ease-in-out;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 12px;
+            background: #ffeb3b;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 100%;
+            background: #ffeb3b;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gift-bow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff1493;
+            border-radius: 50%;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: -15px 0 0 -5px #ff1493, 15px 0 0 -5px #ff1493;
+            z-index: 11;
+        }
+
+        @keyframes giftBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Modal Popup Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 400px;
+        }
+
+        .modal-girl {
+            font-size: 8rem;
+            animation: girlFloat 2s ease-in-out infinite;
+        }
+
+        .modal-flowers {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: flowersSpinFloat 3s linear infinite;
+        }
+
+        .modal-text {
+            color: #ff1493;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Comic Sans MS', cursive;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes girlFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+    </style>
+    <script>
+        // Gift box click handler
+        function setupGiftBox() {
+            const giftBox = document.querySelector('.gift-box');
+            const modal = document.querySelector('.modal');
+            const closeBtn = document.querySelector('.close-btn');
+
+            giftBox.addEventListener('click', () => {
+                modal.classList.add('show');
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('show');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', setupGiftBox);
+    </script>
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="gift-box">
+        <div class="gift-bow"></div>
+    </div>
+
+    <div class="modal">
+        <div class="modal-content">
+            <div class="modal-girl">
+                <img src="https://media.tenor.com/uECX9S8UmwkAAAAM/kiss-anime.gif" alt="Cute celebration">
+            </div>
+           
+            <p class="modal-text">Para Ti!  <div class="modal-flowers">🌸🌸🌸🌸</div></p>
+            <button class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Virtual Kisses for you!! </h1>
+        <div class="gif-container">
+            <img src="https://media.tenor.com/VcR7PqtHqkkAAAAM/besos.gif" alt="Cute celebration">
+    
+        </div>
+        <p>Enjoy your virtual kisses, dont forget to open your gift! </p>
+        
+    </div>
+</body>
+</html>
